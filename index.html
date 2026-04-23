@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Silas Laar - BSc Health Information Management | ">
+    <title>Silas Laar | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap');
+        
+        :root {
+            --primary: #00d4ff;
+        }
+        
+        * {
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 200ms;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .heading-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, #0a1428 0%, #112233 100%);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: -2px;
+            left: 0;
+            background: var(--primary);
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        .section-header {
+            position: relative;
+        }
+        
+        .section-header::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 64px;
+            height: 4px;
+            background: linear-gradient(to right, #00d4ff, #00a8cc);
+            border-radius: 9999px;
+        }
+        
+        .project-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgb(0 212 255 / 0.15);
+        }
+        
+        .profile-pic-container {
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 0 0 12px rgba(0, 212, 255, 0.2);
+        }
+        
+        .profile-pic-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(10, 20, 40, 0.7), rgba(17, 34, 51, 0.9));
+            opacity: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9999px;
+            transition: all 0.3s ease;
+        }
+        
+        .profile-pic-container:hover .profile-pic-overlay {
+            opacity: 1;
+        }
+        
+        .certificate-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(90deg, #1e40af, #3b82f6);
+            color: white;
+            padding: 4px 14px;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            box-shadow: 0 4px 12px -2px rgb(59 130 246);
+        }
+        
+        .contact-bar a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 9999px;
+            backdrop-filter: blur(12px);
+        }
+        
+        .contact-bar a:hover {
+            background: rgba(0, 212, 255, 0.15);
+            color: #00d4ff;
+        }
+        
+        .footer-btn {
+            padding: 14px 28px;
+            border-radius: 9999px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.2);
+        }
+        
+        .internship-card {
+            background: #112233;
+        }
+    </style>
+</head>
+<body class="bg-[#0a1428] text-white overflow-x-hidden">
+    <!-- NAVBAR -->
+    <nav class="bg-[#0a1428]/90 backdrop-blur-md border-b border-white/10 sticky top-0 z-50">
+        <div class="max-w-screen-2xl mx-auto px-10 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-x-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-cyan-400 to-blue-600 rounded-2xl flex items-center justify-center text-white font-bold text-2xl shadow-inner">SL</div>
+                <h1 class="text-3xl font-semibold heading-font tracking-tighter">Silas Laar</h1>
+            </div>
+            
+            <div class="hidden lg:flex items-center gap-x-10 text-sm font-medium">
+                <a href="#about" class="nav-link">About</a>
+                <a href="#education" class="nav-link">Education</a>
+                <a href="#research" class="nav-link">Research & Projects</a>
+                <a href="#internships" class="nav-link">Internships</a>
+                <a href="#summer" class="nav-link">Conferences</a>
+                <a href="#certifications" class="nav-link">Certifications</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#awards" class="nav-link">Awards</a>
+                <a href="#leadership" class="nav-link">Leadership</a>
+            </div>
+            
+            <div class="flex items-center gap-x-4">
+                <a href="https://github.com/Silas-Laar" target="_blank" class="px-6 py-2.5 bg-white/10 hover:bg-white/20 rounded-3xl flex items-center gap-2 text-sm font-medium">
+                    <i class="fa-brands fa-github text-xl"></i>
+                    <span class="hidden md:inline">GitHub</span>
+                </a>
+                <a href="mailto:silaslaar24@gmail.com" class="px-6 py-2.5 bg-white/10 hover:bg-white/20 rounded-3xl flex items-center gap-2 text-sm font-medium">
+                    <i class="fa-solid fa-envelope text-xl"></i>
+                    <span class="hidden md:inline">Email</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="hero-bg pt-20 pb-16">
+        <div class="max-w-screen-2xl mx-auto px-10">
+            <div class="grid lg:grid-cols-12 gap-16 items-center">
+                <!-- Left Content -->
+                <div class="lg:col-span-7">
+                    <h1 class="text-7xl lg:text-8xl font-bold heading-font tracking-[-3px] leading-none mb-6">
+                        Silas Laar
+                    </h1>
+                    
+                    <!-- Contact icons right after name -->
+                    <div class="contact-bar flex flex-wrap gap-4 mb-8">
+                        <a href="https://github.com/Silas-Laar" target="_blank" class="text-white hover:text-cyan-300">
+                            <i class="fa-brands fa-github text-3xl"></i>
+                            <span class="text-xl font-medium">GitHub</span>
+                        </a>
+                        <a href="mailto:silaslaar24@gmail.com" class="text-white hover:text-cyan-300">
+                            <i class="fa-solid fa-envelope text-3xl"></i>
+                            <span class="text-xl font-medium">silaslaar24@gmail.com</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/laar-silas" target="_blank" class="text-white hover:text-cyan-300">
+                            <i class="fa-brands fa-linkedin text-3xl"></i>
+                            <span class="text-xl font-medium">LinkedIn</span>
+                        </a>
+                        <a href="#" class="text-white hover:text-cyan-300">
+                            <i class="fa-solid fa-location-dot text-3xl"></i>
+                            <span class="text-xl font-medium">Tamale, Ghana</span>
+                        </a>
+                    </div>
+                    
+                    <p class="text-3xl text-cyan-300 mb-4 font-medium">BSc Health Information Management</p>
+                    <p class="text-2xl text-slate-300 max-w-lg mb-10">Passionate about AI-powered preventive healthcare, digital biomarkers, and non-pharmacological approaches to lifelong wellbeing.</p>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <a href="https://github.com/Silas-Laar" target="_blank"
+                           class="flex items-center justify-center gap-3 bg-white text-[#0a1428] hover:bg-cyan-300 px-8 py-5 rounded-3xl font-semibold text-lg shadow-xl">
+                            <i class="fa-brands fa-github text-3xl"></i>
+                            EXPLORE MY WORK
+                        </a>
+                        
+                        <a href="https://www.linkedin.com/in/laar-silas" target="_blank"
+                           class="flex items-center justify-center gap-3 border-2 border-cyan-300 hover:bg-cyan-300 hover:text-[#0a1428] px-8 py-5 rounded-3xl font-semibold text-lg">
+                            <i class="fa-brands fa-linkedin text-3xl"></i>
+                            CONNECT WITH ME
+                        </a>
+                    </div>
+                    
+                    <div class="mt-16 flex items-center gap-8 text-sm">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-phone text-cyan-400"></i>
+                            <div>
+                                <span class="block text-xs text-slate-400">PHONE</span>
+                                +233 595 106 066
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-envelope text-cyan-400"></i>
+                            <div>
+                                <span class="block text-xs text-slate-400">EMAIL</span>
+                                silaslaar24@gmail.com
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Profile Picture -->
+                <div class="lg:col-span-5 flex justify-center lg:justify-end">
+                    <div id="profile-container" class="profile-pic-container w-80 h-80 lg:w-96 lg:h-96 rounded-[4rem] overflow-hidden border-8 border-cyan-400 relative">
+                        <img id="profile-image" 
+                             src="/home/workdir/attachments/profile pic.jpeg" 
+                             alt="Silas Laar"
+                             class="w-full h-full object-cover">
+                        
+                        <div class="profile-pic-overlay flex-col text-center">
+                            <i class="fa-solid fa-camera text-6xl mb-4"></i>
+                            <p class="font-semibold text-2xl">Click to update</p>
+                            <p class="text-cyan-200 text-sm mt-1">Upload new photo • Drag & drop supported</p>
+                        </div>
+                        
+                        <input type="file" id="profile-upload" accept="image/*" class="hidden">
+                        
+                        <button onclick="deleteProfilePic()" id="delete-btn"
+                                class="hidden absolute top-6 right-6 bg-red-600 hover:bg-red-700 text-white p-4 rounded-2xl shadow-xl text-xl">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ABOUT ME -->
+    <section id="about" class="max-w-screen-2xl mx-auto px-10 py-24 border-b border-white/10">
+        <div class="flex items-center gap-x-4 mb-8">
+            <span class="px-4 py-1 bg-cyan-400 text-[#0a1428] font-bold rounded-full text-sm">01</span>
+            <h2 class="text-5xl font-semibold heading-font">About Me</h2>
+        </div>
+        <div class="prose prose-invert max-w-4xl text-xl leading-relaxed">
+            <p>A Health Information Management graduate with a strong foundation in biomedical sciences and public health, seeking to advance my expertise in health and well-being across the lifespan. I am interested in understanding how biological, environmental, and healthcare system factors shape health outcomes, and in developing data-driven, patient-centered solutions to improve quality of life. My goal is to contribute to sustainable and equitable healthcare interventions, particularly in resource-constrained settings.</p>
+        </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="max-w-screen-2xl mx-auto px-10 py-24 border-b border-white/10 bg-[#112233]">
+        <div class="flex items-center gap-x-4 mb-8">
+            <span class="px-4 py-1 bg-cyan-400 text-[#0a1428] font-bold rounded-full text-sm">02</span>
+            <h2 class="text-5xl font-semibold heading-font">Education and Training</h2>
+        </div>
+        
+        <div class="bg-[#0a1428] rounded-3xl p-12 max-w-4xl">
+            <div class="flex flex-col md:flex-row justify-between items-start">
+                <div>
+                    <h3 class="text-4xl font-semibold">University for Development Studies</h3>
+                    <p class="text-cyan-300 text-2xl">Bachelor of Science in Health Information Management</p>
+                </div>
+                <div class="text-right mt-4 md:mt-0">
+                    <span class="block text-slate-400">Undergraduate Thesis</span>
+                    <p class="font-medium">Prediction of Inhibitors of Alpha-Glucosidase Using Machine Learning</p>
+                </div>
+            </div>
+            
+            <div class="mt-16">
+                <h4 class="uppercase text-cyan-300 tracking-widest text-sm mb-6">Relevant Coursework</h4>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-6 text-lg">
+                    <div class="flex items-center gap-3"><i class="fa-solid fa-check-circle text-cyan-400"></i> Pathology</div>
+                    <div class="flex items-center gap-3"><i class="fa-solid fa-check-circle text-cyan-400"></i> Pharmacology</div>
+                    <div class="flex items-center gap-3"><i class="fa-solid fa-check-circle text-cyan-400"></i> Biochemistry</div>
+                    <div class="flex items-center gap-3"><i class="fa-solid fa-check-circle text-cyan-400"></i> Biostatistics</div>
+                    <div class="flex items-center gap-3"><i class="fa-solid fa-check-circle text-cyan-400"></i> Microbiology</div>
+                    <div class="flex items-center gap-3"><i class="fa-solid fa-check-circle text-cyan-400"></i> Human Anatomy & Physiology</div>
+                    <div class="flex items-center gap-3"><i class="fa-solid fa-check-circle text-cyan-400"></i> Research Methodology</div>
+                    <div class="flex items-center gap-3"><i class="fa-solid fa-check-circle text-cyan-400"></i> Healthcare Economics</div> 
+                    <div class="flex items-center gap-3"><i class="fa-solid fa-check-circle text-cyan-400"></i> Software Applications in Healthcare</div>
+                    <div class="flex items-center gap-3"><i class="fa-solid fa-check-circle text-cyan-400"></i> Medical Law and Ethics</div>
+                </div>
+            </div>
+            
+            <div class="mt-16">
+                <h4 class="uppercase text-cyan-300 tracking-widest text-sm mb-6">Research Interests</h4>
+                <div class="flex flex-wrap gap-4">
+                    <span class="px-6 py-3 bg-white/10 rounded-3xl">Preventive health across the lifespan</span>
+                    <span class="px-6 py-3 bg-white/10 rounded-3xl">Digital tools for health and wellbeing</span>
+                    <span class="px-6 py-3 bg-white/10 rounded-3xl">Lifestyle interventions and behavior change</span>
+                    <span class="px-6 py-3 bg-white/10 rounded-3xl">Non-pharmacological lifestyle interventions</span>
+                    <span class="px-6 py-3 bg-white/10 rounded-3xl">Regulation of non-pharmacological health products</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESEARCH & PROJECTS -->
+    <section id="research" class="max-w-screen-2xl mx-auto px-10 py-24 border-b border-white/10">
+        <div class="flex items-center gap-x-4 mb-8">
+            <span class="px-4 py-1 bg-cyan-400 text-[#0a1428] font-bold rounded-full text-sm">03</span>
+            <h2 class="text-5xl font-semibold heading-font">Research Experience & Projects</h2>
+        </div>
+        
+        <div class="grid md:grid-cols-2 gap-8">
+            <!-- All projects with full descriptions -->
+            <div class="project-card bg-[#112233] rounded-3xl p-8">
+                <h3 class="text-2xl font-semibold mb-4">Parkinson’s Disease Classification Using Explainable Artificial Intelligence</h3>
+                <p class="text-slate-300 mb-8 leading-relaxed">Developed a fine-tuned VGG16 deep learning model combined with Grad-CAM and CAM explainability techniques to classify Parkinson’s disease from PET brain scans. This project enables early, non-invasive risk detection of neurodegenerative disorders, supporting timely lifestyle interventions (physical activity, nutrition, and cognitive strategies) that promote functional independence and quality of life in later adulthood and aging. By making AI predictions transparent and clinically interpretable, it advances HYGIEIA’s vision of preventive, digital-enabled, evidence-based approaches to neurological wellbeing across the lifespan.</p>
+                <a href="https://github.com/Silas-Laar/Parkinson-Disease" target="_blank" class="inline-flex items-center gap-2 text-cyan-400 hover:text-white font-medium">
+                    <i class="fa-brands fa-github"></i> View on GitHub
+                </a>
+            </div>
+            
+            <div class="project-card bg-[#112233] rounded-3xl p-8">
+                <h3 class="text-2xl font-semibold mb-4">Unsupervised Deep Learning for Parkinson’s Voice Trajectory Modeling and Subtype Discovery</h3>
+                <p class="text-slate-300 mb-8 leading-relaxed">Designed a Variational Autoencoder (VAE) framework on longitudinal voice data from the Oxford Parkinson’s Telemonitoring dataset to uncover latent disease progression phenotypes. The model integrates clustering and trajectory visualization to identify subtypes, facilitating personalized, non-pharmacological prevention strategies such as targeted speech therapy, physical exercise, and nutritional support. This work directly aligns with HYGIEIA’s emphasis on digital tools for early detection and lifelong health promotion, empowering individuals to maintain voice function, mobility, and overall wellbeing throughout aging.</p>
+                <a href="https://github.com/Silas-Laar/PD-Telemonitoring" target="_blank" class="inline-flex items-center gap-2 text-cyan-400 hover:text-white font-medium">
+                    <i class="fa-brands fa-github"></i> View on GitHub
+                </a>
+            </div>
+            
+            <div class="project-card bg-[#112233] rounded-3xl p-8">
+                <h3 class="text-2xl font-semibold mb-4">CNN Autoencoders for Anomaly Detection in Blood Smear Images</h3>
+                <p class="text-slate-300 mb-8 leading-relaxed">This project presents an unsupervised anomaly detection framework for identifying parasitized cells in blood smear images, combining a Convolutional Autoencoder (CAE) with Kernel Density Estimation (KDE). The CAE is trained exclusively on uninfected cell images to learn a compact and representative latent encoding of normal cellular morphology, enabling accurate reconstruction of healthy samples. During inference, both the reconstruction error and the probabilistic density of latent representations estimated using KDE are jointly analyzed. Parasitized cells, which deviate from learned normal patterns, exhibit higher reconstruction errors and lower latent space density, allowing them to be effectively identified as anomalies. The integration of reconstruction based and density-based criteria enhances robustness and reduces false positives. The model’s performance is systematically evaluated using Receiver Operating Characteristic (ROC) curves and the Area Under the Curve (AUC), demonstrating its effectiveness in distinguishing infected from uninfected cells.</p>
+                <a href="https://github.com/Silas-Laar/Parasitized-Blood-Cells" target="_blank" class="inline-flex items-center gap-2 text-cyan-400 hover:text-white font-medium">
+                    <i class="fa-brands fa-github"></i> View on GitHub
+                </a>
+            </div>
+            
+            <div class="project-card bg-[#112233] rounded-3xl p-8">
+                <h3 class="text-2xl font-semibold mb-4">Inter-Hemispheric Asymmetry and Functional Connectivity in Alzheimer’s EEG</h3>
+                <p class="text-slate-300 mb-8 leading-relaxed">Built an EEG analysis pipeline combining hemispheric asymmetry metrics, functional connectivity, statistical modeling, and Random Forest classification, achieving 96% accuracy and 0.9 AUC on a large-scale dataset. This approach detects early brain synchronization disruptions in Alzheimer’s disease, enabling proactive, non-drug interventions focused on cognitive training, physical activity, and lifestyle modifications. The project exemplifies HYGIEIA’s commitment to research-driven digital solutions that support healthy brain aging and preventive strategies for cognitive wellbeing across all life stages.</p>
+                <a href="https://github.com/Silas-Laar/Hemispheric" target="_blank" class="inline-flex items-center gap-2 text-cyan-400 hover:text-white font-medium">
+                    <i class="fa-brands fa-github"></i> View on GitHub
+                </a>
+            </div>
+            
+            <div class="project-card bg-[#112233] rounded-3xl p-8">
+                <h3 class="text-2xl font-semibold mb-4">Glioblastoma Tumor Segmentation Using Deep Learning</h3>
+                <p class="text-slate-300 mb-8 leading-relaxed">Developed and optimized a custom U-Net model on the BraTS2020 multimodal MRI dataset for precise glioblastoma segmentation, attaining 99.2% accuracy, Intersection over Union (IoU) score of 0.82, and a Dice score of 0.61. Accurate automated tumor delineation supports earlier clinical decision-making and monitoring, complementing non-pharmacological supportive care pathways such as rehabilitation, nutrition optimization, and physical activity programs. This innovation in medical imaging analysis strengthens HYGIEIA’s focus on evidence-based digital tools that improve health outcomes and quality of life for patients across the lifespan.</p>
+                <a href="https://github.com/Silas-Laar/Glioblastoma" target="_blank" class="inline-flex items-center gap-2 text-cyan-400 hover:text-white font-medium">
+                    <i class="fa-brands fa-github"></i> View on GitHub
+                </a>
+            </div>
+            <div class="project-card bg-[#112233] rounded-3xl p-8">
+                <h3 class="text-2xl font-semibold mb-4">Multi-Task ECG Joint Arrhythmia and Myocardial Infarction Detection</h3>
+                <p class="text-slate-300 mb-8 leading-relaxed">Developed a multi-task one-dimensional convolutional neural network (1D CNN) with a shared backbone that simultaneously performs five-class arrhythmia classification on the MIT-BIH dataset and binary myocardial infarction detection on the PTB dataset. The model leverages the integrated use of all four ECG signal channels to enhance generalization across heterogeneous cardiac signals and incorporates shared feature extraction with task-specific output layers to efficiently learn both rhythm abnormalities and ischemic patterns. Extensive preprocessing, including noise filtering, signal normalization, and segmentation, was applied to ensure robustness, while performance was evaluated using metrics such as accuracy, precision, recall, and ROC–AUC to validate clinical reliability. This project is closely connected to human health and well-being, as cardiovascular diseases remain a leading cause of morbidity and mortality worldwide. By enabling accurate and automated detection of arrhythmias and myocardial infarction from ECG signals, the system supports early diagnosis, timely intervention, and continuous patient monitoring.</p>
+                <a href="https://github.com/Silas-Laar/ECG-Myocardiac" target="_blank" class="inline-flex items-center gap-2 text-cyan-400 hover:text-white font-medium">
+                    <i class="fa-brands fa-github"></i> View on GitHub
+                </a>
+            </div>
+            <div class="project-card bg-[#112233] rounded-3xl p-8">
+                <h3 class="text-2xl font-semibold mb-4">Prediction of Inhibitors of Alpha-glucosidase using Machine Learning</h3>
+                <p class="text-slate-300 mb-8 leading-relaxed">I used machine learning to predict inhibitors and activators of the alpha-glucosidase enzyme as potential therapeutic targets for type 2 diabetes and pompe diseases. I collected data from the PubChem database on active and inactive compounds tested against the enzyme as training data and developed six algorithms comprising logistic regression, support vector machine, K-nearest neighbor, AdaBoost, random forest, and neural networks to classify compounds as active or inactive inhibitors and activators of the enzyme, which has the potential to accelerate the drug discovery process and lead to the development of more effective treatments of these diseases. Through this project, I gained expertise in data mining, machine learning, and project management. This project demonstrates the application of digital tools for early risk identification and preventive health strategies, empowering individuals to adopt timely lifestyle interventions (nutrition and physical activity) for better metabolic health across adulthood and aging.</p>
+                <a href="https://github.com/Silas-Laar/Alpha-Glucosidase" target="_blank" class="inline-flex items-center gap-2 text-cyan-400 hover:text-white font-medium">
+                    <i class="fa-brands fa-github"></i> View on GitHub
+                </a>
+            </div>
+            
+            <div class="project-card bg-[#112233] rounded-3xl p-8 md:col-span-2">
+                <h3 class="text-2xl font-semibold mb-4">Unsupervised Anomaly Detection in Electroencephalogram Signals Using LSTM Autoencoder</h3>
+                <p class="text-slate-300 mb-8 leading-relaxed">Developed an LSTM autoencoder trained exclusively on normal EEG signals to learn the underlying temporal patterns of healthy brain activity. The model was designed to reconstruct EEG signals accurately, with deviations from normal patterns measured using reconstruction error as an anomaly detection metric. These deviations were then used to identify epileptic seizure activity without requiring explicit seizure-labelled training data. The approach achieved 94% classification accuracy and an ROC-AUC of 0.98 on the Epileptic Seizure Recognition dataset, demonstrating strong sensitivity in detecting abnormal neurological events. By focusing on normal-pattern learning, the model improves robustness in real-world scenarios where abnormal data may be rare or highly variable. This work supports earlier and more reliable seizure detection, which is critical for timely clinical intervention and patient safety. It also reduces dependence on large labelled seizure datasets, making it more scalable for use in low-resource healthcare settings. Ultimately, such AI-driven EEG analysis tools can improve continuous monitoring, enhance quality of life for epilepsy patients, and support clinicians in making faster and more accurate diagnostic decisions.</p>
+                <a href="https://github.com/Silas-Laar/Seizure-Reconstruction" target="_blank" class="inline-flex items-center gap-2 text-cyan-400 hover:text-white font-medium">
+                    <i class="fa-brands fa-github"></i> View on GitHub
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CLINICAL INTERNSHIP EXPERIENCE -->
+    <section id="internships" class="max-w-screen-2xl mx-auto px-10 py-24 border-b border-white/10 bg-[#112233]">
+        <div class="flex items-center gap-x-4 mb-8">
+            <span class="px-4 py-1 bg-cyan-400 text-[#0a1428] font-bold rounded-full text-sm">04</span>
+            <h2 class="text-5xl font-semibold heading-font">Clinical Internship Experience</h2>
+        </div>
+        
+        <div class="space-y-12">
+            <!-- Internship 1 -->
+            <div class="internship-card rounded-3xl p-8 grid md:grid-cols-12 gap-8">
+                <div class="md:col-span-4">
+                    <div class="text-cyan-400 font-medium text-lg">06/2025 – 08/2025</div>
+                    <h3 class="text-2xl font-semibold">War Memorial Hospital</h3>
+                    <p class="text-slate-400">Navrongo, Ghana</p>
+                </div>
+                <div class="md:col-span-8">
+                    <ul class="space-y-4 text-slate-200">
+                        <li class="flex gap-4"><i class="fa-solid fa-circle-check text-cyan-400 mt-1 flex-shrink-0"></i> Analyzed clinical datasets to identify correlations between biomarkers, genetic profiles, and health outcomes, supporting data-driven strategies for early risk assessment and preventive lifestyle interventions.</li>
+                        <li class="flex gap-4"><i class="fa-solid fa-circle-check text-cyan-400 mt-1 flex-shrink-0"></i> Observed neurological assessments and routine examinations to deepen understanding of how timely non-pharmacological approaches can promote long-term wellbeing across different life stages.</li>
+                        <li class="flex gap-4"><i class="fa-solid fa-circle-check text-cyan-400 mt-1 flex-shrink-0"></i> Contributed to data-driven initiatives linking clinical records with genomic insights, advancing precision prevention and personalized health promotion for improved quality of life throughout adulthood and aging.</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Internship 2 -->
+            <div class="internship-card rounded-3xl p-8 grid md:grid-cols-12 gap-8">
+                <div class="md:col-span-4">
+                    <div class="text-cyan-400 font-medium text-lg">09/2024 – 11/2024</div>
+                    <h3 class="text-2xl font-semibold">Tamale Teaching Hospital</h3>
+                    <p class="text-slate-400">Tamale, Ghana</p>
+                </div>
+                <div class="md:col-span-8">
+                    <ul class="space-y-4 text-slate-200">
+                        <li class="flex gap-4"><i class="fa-solid fa-circle-check text-cyan-400 mt-1 flex-shrink-0"></i> Assisted in documenting neurological patient histories and clinical findings, strengthening skills in holistic patient assessment to inform preventive care and lifestyle-based health strategies.</li>
+                        <li class="flex gap-4"><i class="fa-solid fa-circle-check text-cyan-400 mt-1 flex-shrink-0"></i> Maintained research databases focused on genetic and phenotypic profiling, contributing to evidence-based approaches for early detection and non-pharmacological management of chronic conditions.</li>
+                        <li class="flex gap-4"><i class="fa-solid fa-circle-check text-cyan-400 mt-1 flex-shrink-0"></i> Performed statistical analysis on patient datasets to identify predictors of treatment outcomes, supporting the development of targeted lifestyle interventions and health promotion programs across the lifespan.</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Internship 3 -->
+            <div class="internship-card rounded-3xl p-8 grid md:grid-cols-12 gap-8">
+                <div class="md:col-span-4">
+                    <div class="text-cyan-400 font-medium text-lg">09/2023 – 10/2023</div>
+                    <h3 class="text-2xl font-semibold">Seventh Day Adventist Hospital</h3>
+                    <p class="text-slate-400">Tamale, Ghana</p>
+                </div>
+                <div class="md:col-span-8">
+                    <ul class="space-y-4 text-slate-200">
+                        <li class="flex gap-4"><i class="fa-solid fa-circle-check text-cyan-400 mt-1 flex-shrink-0"></i> Educated patients and caregivers on neurological procedures, treatment plans, and follow-up care, emphasizing health literacy and practical lifestyle modifications (nutrition, physical activity, and self-management) for sustained wellbeing.</li>
+                        <li class="flex gap-4"><i class="fa-solid fa-circle-check text-cyan-400 mt-1 flex-shrink-0"></i> Mapped patient-derived clinical variables to experimental data, facilitating translational insights that bridge clinical practice with preventive, non-pharmacological strategies for healthy aging.</li>
+                        <li class="flex gap-4"><i class="fa-solid fa-circle-check text-cyan-400 mt-1 flex-shrink-0"></i> Collaborated with clinicians to develop data-driven approaches for disease risk assessment, promoting proactive health promotion and personalized preventive care across diverse age groups.</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Internship 4 -->
+            <div class="internship-card rounded-3xl p-8 grid md:grid-cols-12 gap-8">
+                <div class="md:col-span-4">
+                    <div class="text-cyan-400 font-medium text-lg">03/2023 – 05/2023</div>
+                    <h3 class="text-2xl font-semibold">Baptist Medical Centre</h3>
+                    <p class="text-slate-400">Nalerigu, Ghana</p>
+                </div>
+                <div class="md:col-span-8">
+                    <ul class="space-y-4 text-slate-200">
+                        <li class="flex gap-4"><i class="fa-solid fa-circle-check text-cyan-400 mt-1 flex-shrink-0"></i> Assisted in rehabilitation sessions by guiding patients through prescribed cognitive and motor exercises, demonstrating the impact of non-pharmacological interventions in restoring function and supporting lifelong physical and mental wellbeing.</li>
+                        <li class="flex gap-4"><i class="fa-solid fa-circle-check text-cyan-400 mt-1 flex-shrink-0"></i> Participated in ward rounds and case discussions, contributing to patient-centered reviews that integrate lifestyle factors and preventive strategies into clinical decision-making.</li>
+                        <li class="flex gap-4"><i class="fa-solid fa-circle-check text-cyan-400 mt-1 flex-shrink-0"></i> Developed practical understanding of neuroimaging techniques (MRI and CT) and their role in early diagnosis and monitoring, reinforcing the value of digital tools in enabling timely preventive care and healthy aging.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SUMMER SCHOOLS AND CONFERENCES -->
+    <section id="summer" class="max-w-screen-2xl mx-auto px-10 py-24 border-b border-white/10">
+        <div class="flex items-center gap-x-4 mb-8">
+            <span class="px-4 py-1 bg-cyan-400 text-[#0a1428] font-bold rounded-full text-sm">05</span>
+            <h2 class="text-5xl font-semibold heading-font">Summer Schools and Conferences</h2>
+        </div>
+        <div class="grid md:grid-cols-2 gap-8">
+            <div class="bg-[#112233] rounded-3xl p-10">
+                <p class="text-cyan-300 mb-2">02/03/2025 • University of Ghana, Accra</p>
+                <h3 class="text-3xl font-semibold">Advancing Computational Neuroscience through collaborative learning</h3>
+                <p class="mt-6 text-slate-300 leading-relaxed">Participated in a collaborative learning focused on advanced concepts in computational neuroscience. Explored topics such as neural coding, brain modeling, and data-driven approaches to understanding neural systems.</p>
+            </div>
+                        <div class="bg-[#112233] rounded-3xl p-10">
+                <p class="text-cyan-300 mb-2">22/03/2025 • University of Calgary, Canada</p>
+                <h3 class="text-3xl font-semibold">2nd International Data Science and Analytics Students Conference  (Virtual)</h3>
+                <p class="mt-6 text-slate-300 leading-relaxed">I presented a machine learning–based approach for epilepsy detection using EEG signals. The work focused on an LSTM autoencoder trained only on normal brain activity to learn standard temporal patterns in EEG data.</p>
+            </div>
+            <div class="bg-[#112233] rounded-3xl p-10">
+                <p class="text-cyan-300 mb-2">13/02/2026 - 20/02/2026 • Kwame Nkrumah University of Science and Technology</p>
+                <h3 class="text-3xl font-semibold">African International Conference on Quantum Computing and Simulation</h3>
+                <p class="mt-6 text-slate-300 leading-relaxed">Gained hands-on experience in quantum computing, algorithm design, and real-world applications, alongside exposure to research collaboration and policy development in Africa’s emerging quantum ecosystem.</p>
+            </div>
+            <div class="bg-[#112233] rounded-3xl p-10">
+                <p class="text-cyan-300 mb-2">15/07/2026 • Accra, Ghana</p>
+                <h3 class="text-3xl font-semibold">West African Centre for Cell Biology of Infectious Pathogens Conference</h3>
+                <p class="mt-6 text-slate-300 leading-relaxed">Presented a poster: Machine Learning-Based Prediction of Inhibitors of Alpha-glucosidase.</p>
+            </div>
+        </div>
+    </section>
+   <!-- CERTIFICATIONS – with ★ Certificate badges -->
+    <section id="certifications" class="max-w-screen-2xl mx-auto px-10 py-24 border-b border-white/10 bg-[#112233]">
+        <div class="flex items-center gap-x-4 mb-8">
+            <span class="px-4 py-1 bg-cyan-400 text-[#0a1428] font-bold rounded-full text-sm">06</span>
+            <h2 class="text-5xl font-semibold heading-font">Professional Certifications</h2>
+        </div>
+        
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <a href="https://coursera.org/verify/CTRLHZEWXMQY" target="_blank" class="group bg-[#0a1428] hover:bg-[#1a2438] rounded-3xl p-8 flex flex-col">
+                <div class="certificate-badge mb-auto">
+                    <i class="fa-solid fa-certificate"></i>
+                    <span>Certificate</span>
+                </div>
+                <h4 class="text-2xl font-semibold group-hover:text-cyan-300 mt-8">Precision Medicine</h4>
+            </a>
+            
+            <a href="https://coursera.org/verify/B2XKI1VYCYEG" target="_blank" class="group bg-[#0a1428] hover:bg-[#1a2438] rounded-3xl p-8 flex flex-col">
+                <div class="certificate-badge mb-auto">
+                    <i class="fa-solid fa-certificate"></i>
+                    <span>Certificate</span>
+                </div>
+                <h4 class="text-2xl font-semibold group-hover:text-cyan-300 mt-8">Personalized Medicine from a Nordic Perspective</h4>
+            </a>
+            
+            <a href="https://coursera.org/verify/DJA1685PBCC2" target="_blank" class="group bg-[#0a1428] hover:bg-[#1a2438] rounded-3xl p-8 flex flex-col">
+                <div class="certificate-badge mb-auto">
+                    <i class="fa-solid fa-certificate"></i>
+                    <span>Certificate</span>
+                </div>
+                <h4 class="text-2xl font-semibold group-hover:text-cyan-300 mt-8">Data Science in Stratified Healthcare and Precision Medicine</h4>
+            </a>
+            
+            <a href="https://coursera.org/verify/specialization/8GTU4S49AM29" target="_blank" class="group bg-[#0a1428] hover:bg-[#1a2438] rounded-3xl p-8 flex flex-col">
+                <div class="certificate-badge mb-auto">
+                    <i class="fa-solid fa-certificate"></i>
+                    <span>Certificate</span>
+                </div>
+                <h4 class="text-2xl font-semibold group-hover:text-cyan-300 mt-8">Drug Development and Pharmacoepidemiology</h4>
+            </a>
+            
+            <a href="https://coursera.org/verify/CQYUEUACIB0O" target="_blank" class="group bg-[#0a1428] hover:bg-[#1a2438] rounded-3xl p-8 flex flex-col">
+                <div class="certificate-badge mb-auto">
+                    <i class="fa-solid fa-certificate"></i>
+                    <span>Certificate</span>
+                </div>
+                <h4 class="text-2xl font-semibold group-hover:text-cyan-300 mt-8">Introduction to the Biology of Cancer</h4>
+            </a>
+            
+            <a href="https://coursera.org/verify/3JSBZWA0V32R" target="_blank" class="group bg-[#0a1428] hover:bg-[#1a2438] rounded-3xl p-8 flex flex-col">
+                <div class="certificate-badge mb-auto">
+                    <i class="fa-solid fa-certificate"></i>
+                    <span>Certificate</span>
+                </div>
+                <h4 class="text-2xl font-semibold group-hover:text-cyan-300 mt-8">Molecular and Cell Biology</h4>
+            </a>
+            
+            <a href="https://coursera.org/verify/U3GYVXA4EBGJ" target="_blank" class="group bg-[#0a1428] hover:bg-[#1a2438] rounded-3xl p-8 flex flex-col">
+                <div class="certificate-badge mb-auto">
+                    <i class="fa-solid fa-certificate"></i>
+                    <span>Certificate</span>
+                </div>
+                <h4 class="text-2xl font-semibold group-hover:text-cyan-300 mt-8">Epigenetic Control of Gene Expression</h4>
+            </a>
+            <a href="https://alison.com/user/learner-verification/26443672/4561" target="_blank" class="group bg-[#0a1428] hover:bg-[#1a2438] rounded-3xl p-8 flex flex-col">
+                <div class="certificate-badge mb-auto">
+                    <i class="fa-solid fa-certificate"></i>
+                    <span>Certificate</span>
+                </div>
+                <h4 class="text-2xl font-semibold group-hover:text-cyan-300 mt-8">Understanding Epidemiology – Principles and Concepts </h4>
+            </a>
+            <a href="https://alison.com/user/learner-verification/26443672/5069" target="_blank" class="group bg-[#0a1428] hover:bg-[#1a2438] rounded-3xl p-8 flex flex-col">
+                <div class="certificate-badge mb-auto">
+                    <i class="fa-solid fa-certificate"></i>
+                    <span>Certificate</span>
+                </div>
+                <h4 class="text-2xl font-semibold group-hover:text-cyan-300 mt-8">Introduction to Recombinant DNA Technology</h4>
+            </a>
+            
+            <a href="https://alison.com/user/learner-verification/26443672/5460" target="_blank" class="group bg-[#0a1428] hover:bg-[#1a2438] rounded-3xl p-8 flex flex-col">
+                <div class="certificate-badge mb-auto">
+                    <i class="fa-solid fa-certificate"></i>
+                    <span>Certificate</span>
+                </div>
+                <h4 class="text-2xl font-semibold group-hover:text-cyan-300 mt-8">Introduction to Biomedical Science</h4>
+            </a>
+          <a href="https://alison.com/user/learner-verification/26443672/5425" target="_blank" class="group bg-[#0a1428] hover:bg-[#1a2438] rounded-3xl p-8 flex flex-col">
+                <div class="certificate-badge mb-auto">
+                    <i class="fa-solid fa-certificate"></i>
+                    <span>Certificate</span>
+                </div>
+                <h4 class="text-2xl font-semibold group-hover:text-cyan-300 mt-8">Research Skills for Healthcare </h4>
+            </a>
+            <a href="https://coursera.org/verify/HYPFFYHMXUL8" target="_blank" class="group bg-[#0a1428] hover:bg-[#1a2438] rounded-3xl p-8 flex flex-col">
+                <div class="certificate-badge mb-auto">
+                    <i class="fa-solid fa-certificate"></i>
+                    <span>Certificate</span>
+                </div>
+                <h4 class="text-2xl font-semibold group-hover:text-cyan-300 mt-8">Drug Commercialization</h4>
+            </a>
+        </div>
+    </section>
+    <!-- LANGUAGE + DIGITAL & INTERPERSONAL SKILLS -->
+    <section id="skills" class="max-w-screen-2xl mx-auto px-10 py-24 border-b border-white/10">
+        <div class="grid md:grid-cols-12 gap-16">
+            <div class="md:col-span-4">
+                <div class="flex items-center gap-x-4 mb-8">
+                    <span class="px-4 py-1 bg-cyan-400 text-[#0a1428] font-bold rounded-full text-sm">07</span>
+                    <h2 class="text-5xl font-semibold heading-font">Language Skills</h2>
+                </div>
+                <div class="bg-[#112233] rounded-3xl p-8">
+                    <div class="flex justify-between items-center">
+                        <span class="text-3xl font-medium">English</span>
+                        <span class="px-6 py-2 bg-emerald-500 text-white font-semibold rounded-3xl text-sm">Proficient in speaking, writing and reading</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="md:col-span-8">
+                <div class="flex items-center gap-x-4 mb-8">
+                    <span class="px-4 py-1 bg-cyan-400 text-[#0a1428] font-bold rounded-full text-sm">08</span>
+                    <h2 class="text-5xl font-semibold heading-font">Digital & Interpersonal Skills</h2>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="font-semibold mb-6 text-cyan-300 text-lg">Programming & Tools</h4>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="px-5 py-3 bg-white/10 rounded-3xl">Python</span>
+                            <span class="px-5 py-3 bg-white/10 rounded-3xl">R</span>
+                            <span class="px-5 py-3 bg-white/10 rounded-3xl">MATLAB</span>
+                            <span class="px-5 py-3 bg-white/10 rounded-3xl">GitHub</span>
+                            <span class="px-5 py-3 bg-white/10 rounded-3xl">LaTeX</span>
+                        </div>
+                        
+                        <h4 class="font-semibold mt-10 mb-6 text-cyan-300 text-lg">Machine & Deep Learning</h4>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="px-5 py-3 bg-white/10 rounded-3xl">TensorFlow</span>
+                            <span class="px-5 py-3 bg-white/10 rounded-3xl">Scikit-Learn</span>
+                            <span class="px-5 py-3 bg-white/10 rounded-3xl">PyTorch</span>
+                            <span class="px-5 py-3 bg-white/10 rounded-3xl">XGBoost</span>
+                        </div>
+                        
+                        <h4 class="font-semibold mt-10 mb-6 text-cyan-300 text-lg">Image & Signal Processing</h4>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="px-5 py-3 bg-white/10 rounded-3xl">OpenCV</span>
+                            <span class="px-5 py-3 bg-white/10 rounded-3xl">Scikit-image</span>
+                            <span class="px-5 py-3 bg-white/10 rounded-3xl">SciPy</span>
+                            <span class="px-5 py-3 bg-white/10 rounded-3xl">Pillow</span>
+                            <span class="px-5 py-3 bg-white/10 rounded-3xl">NumPy</span>
+                            <span class="px-5 py-3 bg-white/10 rounded-3xl">PyWavelet</span>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-semibold mb-6 text-cyan-300 text-lg">Research Skills</h4>
+                        <ul class="space-y-4 text-lg">
+                            <li class="flex items-center gap-x-4"><i class="fa-solid fa-check text-emerald-400"></i> Literature Review</li>
+                            <li class="flex items-center gap-x-4"><i class="fa-solid fa-check text-emerald-400"></i> Data Analysis</li>
+                            <li class="flex items-center gap-x-4"><i class="fa-solid fa-check text-emerald-400"></i> Experimental Design</li>
+                            <li class="flex items-center gap-x-4"><i class="fa-solid fa-check text-emerald-400"></i> Scientific Writing</li>
+                        </ul>
+                        
+                        <h4 class="font-semibold mt-10 mb-6 text-cyan-300 text-lg">Soft Skills</h4>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="px-6 py-3 bg-emerald-900/50 text-emerald-300 rounded-3xl">Intellectual Curiosity</span>
+                            <span class="px-6 py-3 bg-emerald-900/50 text-emerald-300 rounded-3xl">Teamwork</span>
+                            <span class="px-6 py-3 bg-emerald-900/50 text-emerald-300 rounded-3xl">Rigor</span>
+                            <span class="px-6 py-3 bg-emerald-900/50 text-emerald-300 rounded-3xl">Effective Communication</span>
+                            <span class="px-6 py-3 bg-emerald-900/50 text-emerald-300 rounded-3xl">Native English Speaker</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HONORS AND AWARDS -->
+    <section id="awards" class="max-w-screen-2xl mx-auto px-10 py-24 border-b border-white/10 bg-[#112233]">
+        <div class="flex items-center gap-x-4 mb-8">
+            <span class="px-4 py-1 bg-cyan-400 text-[#0a1428] font-bold rounded-full text-sm">09</span>
+            <h2 class="text-5xl font-semibold heading-font">Honors and Awards</h2>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-[#0a1428] rounded-3xl p-10">
+                <div class="text-emerald-400 mb-6 text-6xl"><i class="fa-solid fa-trophy"></i></div>
+                <h4 class="font-semibold text-2xl">Dean’s Academic Excellence Awards — School of Public Health</h4>
+                <p class="text-sm text-slate-400 mt-3">06/2025</p>
+                <p class="mt-6">Awarded for achieving the highest grade (A+) in Research Methodology among a cohort of 84 students.</p>
+            </div>
+            
+            <div class="bg-[#0a1428] rounded-3xl p-10">
+                <div class="text-emerald-400 mb-6 text-6xl"><i class="fa-solid fa-trophy"></i></div>
+                <h4 class="font-semibold text-2xl">Dean’s Academic Excellence Awards — School of Public Health</h4>
+                <p class="text-sm text-slate-400 mt-3">06/2025</p>
+                <p class="mt-6">Awarded for excellent academic performance with a CGPA above 4.00/5.00 in the 2024/2025 academic year.</p>
+            </div>
+            
+            <div class="bg-[#0a1428] rounded-3xl p-10">
+                <div class="text-emerald-400 mb-6 text-6xl"><i class="fa-solid fa-trophy"></i></div>
+                <h4 class="font-semibold text-2xl">Best Undergraduate Research Project — Dept. of Epidemiology, Biostatistics and Disease Control</h4>
+                <p class="text-sm text-slate-400 mt-3">07/2026</p>
+                <p class="mt-6">Awarded for an exceptional final-year undergraduate research thesis.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- LEADERSHIP -->
+    <section id="leadership" class="max-w-screen-2xl mx-auto px-10 py-24">
+        <div class="flex items-center gap-x-4 mb-8">
+            <span class="px-4 py-1 bg-cyan-400 text-[#0a1428] font-bold rounded-full text-sm">10</span>
+            <h2 class="text-5xl font-semibold heading-font">Leadership & Management Experience</h2>
+        </div>
+        
+        <div class="max-w-3xl mx-auto bg-[#112233] rounded-3xl p-12 text-center">
+            <div class="mb-8">
+                <span class="px-8 py-3 bg-white/10 text-cyan-300 rounded-3xl text-sm font-medium">01/2024 – 03/2025</span>
+            </div>
+            <h3 class="text-4xl font-semibold">President, UDS Bimoba Student Union Association (BISU)</h3>
+            <p class="text-xl text-slate-400 mt-4">Led academic, cultural, and leadership initiatives for student development.</p>
+            
+            <div class="my-16 h-px bg-white/10 w-2/3 mx-auto"></div>
+            
+            <div>
+                <span class="px-8 py-3 bg-white/10 text-cyan-300 rounded-3xl text-sm font-medium">02/2023 – 02/2024</span>
+            </div>
+            <h3 class="text-4xl font-semibold mt-8">General Assembly Speaker, Students Representative Council (SRC)</h3>
+            <p class="text-xl text-slate-400 mt-4">Facilitated legislative sessions and advocated student welfare policies.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#0a1428] border-t border-white/10 py-20">
+        <div class="max-w-screen-2xl mx-auto px-10">
+            <div class="flex flex-wrap justify-center gap-6 text-center">
+                <a href="mailto:silaslaar24@gmail.com" class="footer-btn bg-blue-600 hover:bg-blue-700 text-white">
+                    <i class="fa-solid fa-envelope"></i> Email Me
+                </a>
+                <a href="https://www.linkedin.com/in/laar-silas" target="_blank" class="footer-btn bg-white/10 hover:bg-white/20 text-white">
+                    <i class="fa-brands fa-linkedin"></i> LinkedIn
+                </a>
+                <button onclick="window.print()" class="footer-btn bg-emerald-600 hover:bg-emerald-700 text-white">
+                    <i class="fa-solid fa-download"></i> Download as PDF
+                </button>
+                <a href="https://github.com/Silas-Laar" target="_blank" class="footer-btn bg-white/10 hover:bg-white/20 text-white">
+                    <i class="fa-brands fa-github"></i> GitHub
+                </a>
+            </div>
+            
+            <p class="text-center text-slate-400 mt-16 text-sm">
+                © 2026 Silas Laar • Tamale, Ghana • All GitHub links are live and verifiable • Built with ❤️ for preventive health innovation
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        function initializeTailwind() {
+            return { config(userConfig = {}) { return { content: [], theme: { extend: {} }, plugins: [], ...userConfig }; }, theme: { extend: {} } };
+        }
+        
+        function setupProfilePicture() {
+            const container = document.getElementById('profile-container');
+            const image = document.getElementById('profile-image');
+            const uploadInput = document.getElementById('profile-upload');
+            const deleteBtn = document.getElementById('delete-btn');
+            
+            container.addEventListener('click', (e) => {
+                if (e.target.closest('#delete-btn')) return;
+                uploadInput.click();
+            });
+            
+            uploadInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        image.src = event.target.result;
+                        deleteBtn.classList.remove('hidden');
+                    }
+                    reader.readAsDataURL(file);
+                }
+            });
+            
+            container.addEventListener('dragover', (e) => { e.preventDefault(); container.style.borderColor = '#00d4ff'; });
+            container.addEventListener('dragleave', () => { container.style.borderColor = ''; });
+            container.addEventListener('drop', (e) => {
+                e.preventDefault();
+                container.style.borderColor = '';
+                const file = e.dataTransfer.files[0];
+                if (file && file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        image.src = event.target.result;
+                        deleteBtn.classList.remove('hidden');
+                    }
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+        
+        function deleteProfilePic() {
+            const image = document.getElementById('profile-image');
+            const deleteBtn = document.getElementById('delete-btn');
+            image.src = '/home/workdir/attachments/profile pic.jpeg';
+            deleteBtn.classList.add('hidden');
+        }
+        
+        function enableSmoothScroll() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    if (this.getAttribute('href') === '#') return;
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) target.scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+        }
+        
+        window.onload = function() {
+            initializeTailwind();
+            setupProfilePicture();
+            enableSmoothScroll();
+            console.log('%c✅ Silas Laar Portfolio - All descriptions complete & certifications fully visible', 'color:#00d4ff; font-family:monospace; font-size:14px;');
+        };
+    </script>
+</body>
+</html>
